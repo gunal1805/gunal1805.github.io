@@ -24,6 +24,20 @@
 
     <main id="top">
       <section class="hero">
+        <div class="code-stage" aria-hidden="true">
+          <div class="code-window">
+            <div class="code-titlebar"><i></i><i></i><i></i><span>model_training.py</span></div>
+            <div class="code-lines">
+              <p><b>01</b><span class="code-purple">from</span> sklearn.model_selection <span class="code-purple">import</span> train_test_split</p>
+              <p><b>02</b><span class="code-purple">from</span> tensorflow.keras <span class="code-purple">import</span> layers</p>
+              <p><b>03</b></p>
+              <p><b>04</b>X_train, X_test = <span class="code-cyan">split</span>(dataset)</p>
+              <p><b>05</b>model = <span class="code-cyan">build_model</span>(X_train.shape[<span class="code-green">1</span>])</p>
+              <p><b>06</b>model.<span class="code-cyan">fit</span>(X_train, epochs=<span class="code-green">50</span>)</p>
+            </div>
+          </div>
+          <div class="metric-chip"><span>accuracy</span><strong>94.8%</strong></div>
+        </div>
         <div class="hero-copy">
           <p class="eyebrow">AI / Machine Learning Engineer · Krishnagiri</p>
           <h1>I build intelligent systems that <em>ship.</em></h1>
@@ -47,7 +61,7 @@
           <h2>Projects</h2>
         </div>
         <div class="project-grid">
-          <article class="project featured">
+          <article class="project featured reveal">
             <div class="project-art art-one">
               <div class="demo-window evaluator-demo">
                 <div class="demo-bar"><i></i><i></i><i></i><span>assessment.ai</span></div>
@@ -64,7 +78,7 @@
               <a href="https://github.com/gunal1805/AI-Assessment-Personalized-Learning-Evaluator" target="_blank" rel="noopener noreferrer" aria-label="View AI Assessment Evaluator on GitHub">View project →</a>
             </div>
           </article>
-          <article class="project">
+          <article class="project reveal">
             <div class="project-art art-two">
               <div class="demo-window rag-demo">
                 <div class="demo-bar"><i></i><i></i><i></i><span>document.chat</span></div>
@@ -78,7 +92,7 @@
               <a href="https://github.com/gunal1805/project" target="_blank" rel="noopener noreferrer" aria-label="View Document Q and A on GitHub">View project →</a>
             </div>
           </article>
-          <article class="project">
+          <article class="project reveal">
             <div class="project-art art-three">
               <div class="demo-window food-demo">
                 <div class="demo-bar"><i></i><i></i><i></i><span>food.predict</span></div>
