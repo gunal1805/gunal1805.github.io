@@ -15,6 +15,33 @@ navLinks.addEventListener('click', () => {
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+const themeToggle = document.querySelector('.theme-toggle');
+const savedTheme = localStorage.getItem('portfolio-theme');
+
+if (savedTheme) {
+  document.documentElement.dataset.theme = savedTheme;
+}
+
+function updateThemeButton() {
+  const isLight = document.documentElement.dataset.theme === 'light';
+  themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+  themeToggle.title = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+  themeToggle.querySelector('.theme-icon').textContent = isLight ? '◑' : '◐';
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  if (nextTheme === 'dark') {
+    delete document.documentElement.dataset.theme;
+  } else {
+    document.documentElement.dataset.theme = 'light';
+  }
+  localStorage.setItem('portfolio-theme', nextTheme);
+  updateThemeButton();
+});
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 
