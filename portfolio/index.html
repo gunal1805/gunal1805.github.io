@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Personal portfolio of Gunal, an AI and software developer." />
+    <title>Gunal | Developer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="tech-field" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <header class="nav-shell">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top">G<span>/</span></a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">Menu</button>
+        <div class="nav-links" id="nav-links">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Developer · Software Engineer</p>
+          <h1>I build intelligent systems that <em>ship.</em></h1>
+          <p class="intro">I’m Gunal, a developer building AI products, retrieval systems, and practical web experiences.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">View my work</a>
+            <a class="text-link" href="#contact">Let’s talk <span>→</span></a>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="Availability">
+          <div class="status"><span></span> Available for work</div>
+          <div class="system-readout" aria-label="System activity"><b>SYS.STATUS</b><span><i></i> Online</span></div>
+          <div class="stat"><strong>8</strong><span>Public repositories</span></div>
+          <div class="stat"><strong>AI</strong><span>Python and RAG</span></div>
+        </aside>
+      </section>
+
+      <section class="work" id="work">
+        <div class="section-heading">
+          <p class="eyebrow">Selected work</p>
+          <h2>Projects</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project featured">
+            <div class="project-art art-one">
+              <div class="demo-window evaluator-demo">
+                <div class="demo-bar"><i></i><i></i><i></i><span>assessment.ai</span></div>
+                <div class="demo-body">
+                  <div class="demo-sidebar"><b>LEARN</b><span class="active">Evaluation</span><span>Reports</span><span>Practice</span></div>
+                  <div class="demo-main"><small>SUBJECT PDF</small><strong>Rubric analysis</strong><div class="score-row"><b>92%</b><div class="score-track"><i></i></div></div><div class="demo-chips"><span>Accuracy</span><span>Reasoning</span><span>Clarity</span></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <p>Python · Gemini · RAG</p>
+              <h3>AI Assessment Evaluator</h3>
+              <p>AI-assisted grading against teacher rubrics, learning-gap analysis, and targeted practice questions from subject PDFs.</p>
+              <a href="https://github.com/gunal1805/AI-Assessment-Personalized-Learning-Evaluator" target="_blank" rel="noopener noreferrer" aria-label="View AI Assessment Evaluator on GitHub">View project →</a>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-art art-two">
+              <div class="demo-window rag-demo">
+                <div class="demo-bar"><i></i><i></i><i></i><span>document.chat</span></div>
+                <div class="chat-layout"><div class="document-card"><b>PDF</b><i></i><i></i><i></i></div><div class="chat-stream"><div class="chat-line question">Ask this document</div><div class="chat-line answer">Retrieving relevant context...</div><div class="chat-input">Ask a question <span>→</span></div></div></div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <p>Python · Streamlit · RAG</p>
+              <h3>Document Q&amp;A</h3>
+              <p>A Streamlit application for asking questions across PDF documents using Gemini embeddings and retrieval.</p>
+              <a href="https://github.com/gunal1805/project" target="_blank" rel="noopener noreferrer" aria-label="View Document Q and A on GitHub">View project →</a>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-art art-three">
+              <div class="demo-window food-demo">
+                <div class="demo-bar"><i></i><i></i><i></i><span>food.predict</span></div>
+                <div class="food-layout"><div class="map-grid"><span></span><span></span><span></span><b>LOCATION</b></div><div class="prediction"><small>ESTIMATED VALUE</small><strong>₹ 1,240</strong><div class="trend">↗ 12.8%</div></div></div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <p>JavaScript · Prediction</p>
+              <h3>Food Value Predictor</h3>
+              <p>A location-aware project for predicting the value of food and everyday things in a selected area.</p>
+              <a href="https://github.com/gunal1805/Food" target="_blank" rel="noopener noreferrer" aria-label="View Food Value Predictor on GitHub">View project →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">About me</p>
+          <h2>Curious by nature.<br />Precise by practice.</h2>
+        </div>
+        <div class="about-content">
+          <p>I care about the details that turn software from merely functional into genuinely enjoyable. I work across the stack, collaborate closely, and keep the person using the product at the center of every decision.</p>
+          <div class="skills" aria-label="Skills">
+            <span>JavaScript</span><span>Python</span><span>React</span><span>APIs</span><span>Databases</span><span>UI Design</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <p class="eyebrow">Get in touch</p>
+        <h2>Have a project in mind?</h2>
+        <a class="button light" href="https://github.com/gunal1805" target="_blank" rel="noopener noreferrer">Visit GitHub profile</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Gunal</p>
+      <div><a href="#">LinkedIn</a><a href="https://github.com/gunal1805" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
