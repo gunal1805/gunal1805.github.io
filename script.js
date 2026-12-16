@@ -42,6 +42,114 @@ themeToggle.addEventListener('click', () => {
   updateThemeButton();
 });
 
+const chatbotToggle = document.querySelector('.chatbot-toggle');
+const chatbotPanel = document.querySelector('.chatbot-panel');
+const chatbotClose = document.querySelector('.chatbot-close');
+const chatbotForm = document.querySelector('.chatbot-form');
+const chatbotInput = document.querySelector('#chatbot-input');
+const chatbotMessages = document.querySelector('.chatbot-messages');
+
+function openChatbot() {
+  chatbotPanel.hidden = false;
+  chatbotToggle.setAttribute('aria-expanded', 'true');
+  chatbotToggle.setAttribute('aria-label', 'Close chatbot');
+  window.setTimeout(() => chatbotInput.focus(), 0);
+}
+
+function closeChatbot() {
+  chatbotPanel.hidden = true;
+  chatbotToggle.setAttribute('aria-expanded', 'false');
+  chatbotToggle.setAttribute('aria-label', 'Open chatbot');
+  chatbotToggle.focus();
+}
+
+chatbotToggle.addEventListener('click', () => {
+  if (chatbotPanel.hidden) openChatbot();
+  else closeChatbot();
+});
+chatbotClose.addEventListener('click', closeChatbot);
+
+function addChatMessage(text, role) {
+  const message = document.createElement('div');
+  message.className = `chat-message ${role}`;
+  message.textContent = text;
+  chatbotMessages.appendChild(message);
+  chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function answerPortfolioQuestion(question) {
+  const text = question.toLowerCase();
+
+  if (/name|who (are|is) (you|he)|about gunal|tell.*about yourself/.test(text)) {
+    return 'Gunal S is an entry-level AI / Machine Learning Engineer from Krishnagiri, Tamil Nadu.';
+  }
+  if (/email|mail|contact/.test(text)) {
+    return 'Email Gunal at gunalsssg@gmail.com or call +91 63796 11874.';
+  }
+  if (/phone|mobile|number|call/.test(text)) {
+    return 'Gunal’s phone number is +91 63796 11874.';
+  }
+  if (/linked.?in/.test(text)) {
+    return 'Gunal’s LinkedIn profile is linkedin.com/in/gunal-ssg.';
+  }
+  if (/github|git hub|repository|repositories/.test(text)) {
+    return 'Gunal’s GitHub is github.com/gunal1805. Featured projects include the AI Assessment Evaluator, PDF Document Q&A app, and Food Value Predictor.';
+  }
+  if (/project|portfolio|work/.test(text)) {
+    return 'Featured projects are the AI Assessment Personalized Learning Evaluator using Gemini and RAG, a Streamlit PDF Document Q&A application, and a location-based Food Value Predictor.';
+  }
+  if (/assessment|evaluator|grading|rubric/.test(text)) {
+    return 'The AI Assessment Evaluator grades descriptive answers against teacher rubrics, identifies learning gaps, provides criterion-level reasoning, and generates targeted practice questions.';
+  }
+  if (/document|pdf|chatbot|rag/.test(text)) {
+    return 'Gunal built PDF document Q&A applications using Gemini embeddings, Retrieval-Augmented Generation, and Streamlit.';
+  }
+  if (/food|predictor/.test(text)) {
+    return 'The Food Value Predictor is a JavaScript project that estimates food and everyday item values for a selected location.';
+  }
+  if (/skill|technology|tech stack|python|tensorflow|scikit|gemini|llm|machine learning/.test(text)) {
+    return 'Gunal’s core skills include Python, Scikit-learn, TensorFlow, Machine Learning, Generative AI, LLMs, RAG, the Gemini API, IoT, and embedded systems.';
+  }
+  if (/education|degree|college|b\.e|ece|engineering|graduate/.test(text)) {
+    return 'Gunal completed a B.E. in Electronics and Communication Engineering in 2026.';
+  }
+  if (/internship|experience|intern/.test(text)) {
+    return 'Gunal has experience as a Machine Learning Developer intern and has built hands-on AI, RAG, IoT, and embedded systems projects.';
+  }
+  if (/location|where|based|live/.test(text)) {
+    return 'Gunal is based in Krishnagiri, Tamil Nadu.';
+  }
+  if (/relocate|relocation|chennai|bengaluru|bangalore|hyderabad|remote/.test(text)) {
+    return 'Gunal is open to relocation to Chennai, Bengaluru, Hyderabad, or remote positions.';
+  }
+  if (/available|join|notice|immediate/.test(text)) {
+    return 'Gunal is available to join immediately and is open to entry-level AI / Machine Learning engineering opportunities.';
+  }
+  if (/hire|job|opportunity|role|career/.test(text)) {
+    return 'Gunal is seeking entry-level AI / Machine Learning Engineer roles involving Python, Machine Learning, Generative AI, LLMs, RAG, or IoT.';
+  }
+  if (/hello|hi\b|hey|good morning|good evening/.test(text)) {
+    return 'Hello! I can tell you about Gunal’s skills, projects, education, internship experience, contact details, and job availability.';
+  }
+  if (/thank/.test(text)) {
+    return 'You’re welcome. You can also email Gunal at gunalsssg@gmail.com.';
+  }
+
+  return 'I can answer about Gunal’s background, degree, internship experience, AI and Python skills, Generative AI projects, RAG experience, location, relocation preferences, availability, and contact details.';
+}
+
+chatbotForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const question = chatbotInput.value.trim();
+  if (!question) return;
+
+  addChatMessage(question, 'user');
+  chatbotInput.value = '';
+  window.setTimeout(() => {
+    addChatMessage(answerPortfolioQuestion(question), 'assistant');
+  }, 320);
+});
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 
