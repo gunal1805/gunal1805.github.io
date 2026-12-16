@@ -61,7 +61,15 @@ if (finePointer && !reducedMotion) {
 if (!reducedMotion) {
   const canvas = document.querySelector('#tech-field');
   const context = canvas.getContext('2d');
-  let points = [];
+  const code = '0101<>/{}[]()=+*;constletdefreturnAIMLRAGLLMTENSORFLOWPYTHON';
+  let columns = [];
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+
+  window.addEventListener('pointermove', (event) => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+  });
 
   function resizeField() {
     const ratio = window.devicePixelRatio || 1;
@@ -70,28 +78,79 @@ if (!reducedMotion) {
     canvas.style.width = `${window.innerWidth}px`;
     canvas.style.height = `${window.innerHeight}px`;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    points = Array.from({ length: Math.min(55, Math.floor(window.innerWidth / 24)) }, () => ({
-      x: Math.random() * window.innerWidth,
+
+    const columnWidth = window.innerWidth < 760 ? 34 : 24;
+    columns = Array.from({ length: Math.ceil(window.innerWidth / columnWidth) }, (_, index) => ({
+      x: index * columnWidth + 8,
       y: Math.random() * window.innerHeight,
-      vx: (Math.random() - 0.5) * 0.16,
-      vy: (Math.random() - 0.5) * 0.16
+      speed: 0.55 + Math.random() * 1.25,
+      length: 7 + Math.floor(Math.random() * 12),
+      offset: Math.floor(Math.random() * 20)
     }));
   }
 
   function drawField() {
     context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    for (const point of points) {
-      point.x += point.vx;
-      point.y += point.vy;
-      if (point.x < 0 || point.x > window.innerWidth) point.vx *= -1;
-      if (point.y < 0 || point.y > window.innerHeight) point.vy *= -1;
-      context.fillStyle = 'rgba(100, 219, 232, 0.32)';
-      context.fillRect(point.x, point.y, 1, 1);
+
+    context.font = '10px Consolas, monospace';
+    context.textAlign = 'left';
+
+    for (const column of columns) {
+      const mouseDistance = Math.abs(column.x - mouseX);
+      const mouseInfluence = mouseDistance < 210 ? 1 - mouseDistance / 210 : 0;
+
+      for (let index = 0; index < column.length; index += 1) {
+        const y = column.y - index * 18;
+        if (y < -20 || y > window.innerHeight + 20) continue;
+
+        const symbolIndex = Math.abs(Math.floor(y / 18 + column.offset + index));
+        const symbol = code[symbolIndex % code.length];
+        const distanceToMouse = Math.hypot(column.x - mouseX, y - mouseY);
+        const bright = distanceToMouse < 150;
+        const alpha = (1 - index / column.length) * (bright ? 0.48 : 0.16 + mouseInfluence * 0.11);
+
+        context.fillStyle = bright
+          ? `rgba(182, 239, 112, ${Math.max(alpha, 0.36)})`
+          : `rgba(100, 219, 232, ${alpha})`;
+        context.fillText(symbol, column.x + mouseInfluence * 4, y);
+      }
+
+      column.y += column.speed;
+      if (column.y - column.length * 18 > window.innerHeight) {
+        column.y = -Math.random() * 260;
+        column.speed = 0.55 + Math.random() * 1.25;
+        column.length = 7 + Math.floor(Math.random() * 12);
+      }
     }
+
+    const glow = context.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 220);
+    glow.addColorStop(0, 'rgba(100, 219, 232, 0.075)');
+    glow.addColorStop(0.48, 'rgba(100, 219, 232, 0.025)');
+    glow.addColorStop(1, 'rgba(100, 219, 232, 0)');
+    context.fillStyle = glow;
+    context.fillRect(mouseX - 220, mouseY - 220, 440, 440);
+
     requestAnimationFrame(drawField);
   }
 
   resizeField();
   window.addEventListener('resize', resizeField);
   requestAnimationFrame(drawField);
+}
+
+if (finePointer && !reducedMotion) {
+  const hero = document.querySelector('.hero');
+  const codeStage = document.querySelector('.code-stage');
+
+  hero.addEventListener('pointermove', (event) => {
+    if (!codeStage) return;
+    const rect = hero.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    codeStage.style.transform = `rotate(-2deg) translate(${x * 18}px, ${y * 12}px)`;
+  });
+
+  hero.addEventListener('pointerleave', () => {
+    if (codeStage) codeStage.style.transform = 'rotate(-2deg)';
+  });
 }
