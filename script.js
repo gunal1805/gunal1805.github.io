@@ -150,6 +150,55 @@ chatbotForm.addEventListener('submit', (event) => {
   }, 320);
 });
 
+const terminalCommand = document.querySelector('#terminal-command');
+const terminalOutput = document.querySelector('#terminal-output');
+
+if (terminalCommand && terminalOutput) {
+  const terminalScenes = [
+    {
+      command: 'python train_assessment_model.py',
+      output: ['Loading training dataset...', 'Vectorizing subject PDF with Gemini embeddings...', 'Retrieving relevant context with RAG...', '✓ Assessment pipeline ready']
+    },
+    {
+      command: 'streamlit run document_qa.py',
+      output: ['Starting Streamlit server...', 'Indexing PDF documents...', 'Ready for natural language questions...', '✓ Document chat is live']
+    },
+    {
+      command: 'python predict_food_value.py --location',
+      output: ['Reading location data...', 'Loading prediction model...', 'Comparing local item values...', '✓ Estimate generated: ₹1,240']
+    }
+  ];
+
+  let sceneIndex = 0;
+
+  function renderTerminalScene() {
+    const scene = terminalScenes[sceneIndex];
+    terminalCommand.textContent = '';
+    terminalOutput.innerHTML = '';
+
+    let characterIndex = 0;
+    const typeCommand = window.setInterval(() => {
+      terminalCommand.textContent += scene.command[characterIndex] || '';
+      characterIndex += 1;
+      if (characterIndex > scene.command.length) {
+        window.clearInterval(typeCommand);
+        scene.output.forEach((line, index) => {
+          window.setTimeout(() => {
+            const outputLine = document.createElement('p');
+            outputLine.textContent = line;
+            if (line.startsWith('✓')) outputLine.className = 'success';
+            terminalOutput.appendChild(outputLine);
+          }, index * 230);
+        });
+      }
+    }, 32);
+
+    sceneIndex = (sceneIndex + 1) % terminalScenes.length;
+  }
+
+  window.setInterval(renderTerminalScene, 5200);
+}
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 

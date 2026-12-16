@@ -66,13 +66,8 @@
         <div class="project-grid">
           <article class="project featured reveal">
             <div class="project-art art-one">
-              <div class="demo-window evaluator-demo">
-                <div class="demo-bar"><i></i><i></i><i></i><span>assessment.ai</span></div>
-                <div class="demo-body">
-                  <div class="demo-sidebar"><b>LEARN</b><span class="active">Evaluation</span><span>Reports</span><span>Practice</span></div>
-                  <div class="demo-main"><small>SUBJECT PDF</small><strong>Rubric analysis</strong><div class="score-row"><b>92%</b><div class="score-track"><i></i></div></div><div class="demo-chips"><span>Accuracy</span><span>Reasoning</span><span>Clarity</span></div></div>
-                </div>
-              </div>
+              <img class="project-image" src="assets/assessment.png" alt="GitHub preview for AI Assessment Personalized Learning Evaluator" loading="lazy" />
+              <div class="project-image-tag"><span>RAG</span><span>Gemini</span></div>
             </div>
             <div class="project-copy">
               <p>Python · Gemini · RAG</p>
@@ -83,10 +78,8 @@
           </article>
           <article class="project reveal">
             <div class="project-art art-two">
-              <div class="demo-window rag-demo">
-                <div class="demo-bar"><i></i><i></i><i></i><span>document.chat</span></div>
-                <div class="chat-layout"><div class="document-card"><b>PDF</b><i></i><i></i><i></i></div><div class="chat-stream"><div class="chat-line question">Ask this document</div><div class="chat-line answer">Retrieving relevant context...</div><div class="chat-input">Ask a question <span>→</span></div></div></div>
-              </div>
+              <img class="project-image" src="assets/documentqa.png" alt="GitHub preview for the PDF Document Q&A project" loading="lazy" />
+              <div class="project-image-tag"><span>PDF</span><span>Embeddings</span></div>
             </div>
             <div class="project-copy">
               <p>Python · Streamlit · RAG</p>
@@ -97,10 +90,8 @@
           </article>
           <article class="project reveal">
             <div class="project-art art-three">
-              <div class="demo-window food-demo">
-                <div class="demo-bar"><i></i><i></i><i></i><span>food.predict</span></div>
-                <div class="food-layout"><div class="map-grid"><span></span><span></span><span></span><b>LOCATION</b></div><div class="prediction"><small>ESTIMATED VALUE</small><strong>₹ 1,240</strong><div class="trend">↗ 12.8%</div></div></div>
-              </div>
+              <img class="project-image" src="assets/foodpredictor.png" alt="GitHub preview for the Food Value Predictor project" loading="lazy" />
+              <div class="project-image-tag"><span>JavaScript</span><span>Prediction</span></div>
             </div>
             <div class="project-copy">
               <p>JavaScript · Prediction</p>
@@ -109,6 +100,25 @@
               <a href="https://github.com/gunal1805/Food" target="_blank" rel="noopener noreferrer" aria-label="View Food Value Predictor on GitHub">View project →</a>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section class="code-terminal reveal" id="terminal">
+        <div class="terminal-heading">
+          <p class="eyebrow">Live workspace</p>
+          <h2>Code in motion</h2>
+        </div>
+        <div class="terminal-window">
+          <div class="terminal-bar"><span><i></i><i></i><i></i></span><b>gunal@portfolio ~ / ai-projects</b></div>
+          <div class="terminal-body">
+            <div class="terminal-line"><span class="prompt">$</span> <code id="terminal-command">python train_assessment_model.py</code></div>
+            <div class="terminal-output" id="terminal-output">
+              <p>Loading training dataset...</p>
+              <p>Vectorizing subject PDF with Gemini embeddings...</p>
+              <p>Retrieving relevant context with RAG...</p>
+              <p class="success">✓ Assessment pipeline ready</p>
+            </div>
+          </div>
         </div>
       </section>
 
